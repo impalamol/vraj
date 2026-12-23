@@ -1,0 +1,38 @@
+.buildersSection { background: #0c1836; }
+.builderPanel { position: sticky; top: 0; height: 100svh; min-height: 660px; overflow: hidden; color: #fff; transform-origin: 50% 100%; }
+.builderBack { position: absolute; inset: 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 100%; }
+.builderWord { position: absolute; left: 0; right: 0; top: 13svh; font-family: "Outfit", sans-serif; font-weight: 600; letter-spacing: -.045em; line-height: .8; white-space: nowrap; }
+.builderVraj .builderWord { padding-left: 4vw; font-size: 38.5vw; }
+.builderBehede .builderWord { padding-left: 3vw; font-size: 28.5vw; }
+.builderTower { position: absolute; width: auto; filter: drop-shadow(0 20px 60px rgba(12, 24, 54, .45)); }
+.builderVraj .builderTower { left: 23vw; bottom: -24svh; height: 118svh; }
+.builderBehede .builderTower { left: 13vw; bottom: -20svh; height: 108svh; }
+.builderPanel::after { content: ""; position: absolute; inset: 58% 0 0; background: linear-gradient(transparent, rgba(12, 24, 54, .8)); }
+.builderCard {
+  position: absolute; right: max(96px, 5vw); bottom: clamp(16px, 5svh, 56px); z-index: 2; width: min(42vw, 560px); padding: clamp(24px, 2.6vw, 40px); border-radius: 36px; background: rgba(12, 24, 54, .66); backdrop-filter: blur(22px);
+  > img { box-sizing: content-box; width: auto; height: 46px; margin-bottom: 20px; padding: 8px 14px; border-radius: 16px; background: #f7fdff; }
+  h2 { margin-bottom: 14px; font-size: clamp(28px, 2.7vw, 44px); }
+}
+.milestoneList {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 22px;
+  div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dt { font-weight: 500; line-height: 1.3; }
+  dd { margin: 0; color: #ffcb55; font-family: "Outfit", sans-serif; font-size: clamp(38px, 3.6vw, 60px); font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+}
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) {
+  .builderPanel { top: min(0px, calc(100svh - 760px)); min-height: 760px; }
+  .builderVraj .builderTower { left: 36vw; bottom: auto; top: 76px; height: 78svh; min-height: 560px; }
+  .builderBehede .builderTower { left: 24vw; bottom: auto; top: 84px; height: 62svh; min-height: 470px; }
+  .builderWord { top: 92px; }
+  .builderCard { left: 12px; right: 12px; bottom: 86px; width: auto; max-width: 620px; margin: auto; padding: 20px; border-radius: 28px; font-size: 16px; line-height: 1.45; > img { height: 34px; margin-bottom: 14px; } }
+  .milestoneList { gap: 10px 16px; margin-top: 14px; dd { font-size: 34px; } }
+}
+.builderDim { position: absolute; inset: 0; z-index: 3; background: #0c1836; opacity: 0; pointer-events: none; }
+// Short landscape phones: the card is taller than the screen, so panels scroll normally
+@media (max-height: 560px) and (min-width: 700px) {
+  .builderPanel { position: relative; display: flex; align-items: flex-end; justify-content: flex-end; height: auto; min-height: 0; padding: 32px 76px 32px 0; }
+  .builderCard { position: relative; right: auto; bottom: auto; width: 50vw; padding: 24px; }
+  .builderVraj .builderTower { bottom: -30%; height: 118%; left: 14vw; }
+  .builderBehede .builderTower { bottom: -24%; height: 112%; left: 8vw; }
+  .builderWord { top: 24px; }
+}

@@ -1,0 +1,10 @@
+.siteHeader { position: fixed; inset: 16px 16px auto; z-index: 1000; transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .4s; &.isHidden:not(:focus-within) { transform: translateY(-160%); opacity: 0; } }
+.siteNav { display: flex; align-items: center; gap: 28px; max-width: 1180px; height: 68px; margin: auto; padding: 0 8px 0 24px; border-radius: 34px; background: #f7fdff; box-shadow: 0 14px 40px rgba(12, 24, 54, .22); }
+.brandPair { display: flex; align-items: center; gap: 14px; margin-right: auto; img { width: auto; height: 50px; & + img { height: 32px; padding-left: 14px; border-left: 1px solid #a6c2e4; } } }
+.navLinks { gap: 26px; a { padding: 10px 0; text-decoration: none; font-weight: 500; background: linear-gradient(#ffb81c, #ffb81c) left 0 bottom 6px / 0 2px no-repeat; transition: background-size .35s; &:hover { background-size: 100% 2px; } } }
+.headerCta { min-height: 52px; padding: 10px 24px; border-radius: 26px; font-size: 16px; }
+.menuButton { width: 52px; min-height: 52px; padding: 12px; border: 0; background: none; color: #1d2f57; svg { width: 28px; height: 28px; } }
+.menuDrawer { border: 0; border-radius: 32px; background: #1d2f57; color: #fff; .drawer-header { display: flex; justify-content: flex-end; border: 0; } .menuButton { color: #fff; } }
+.drawerLinks a { display: block; padding: 11px 10px; font-family: "Outfit", sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; }
+.drawerPhone { display: inline-block; margin: 26px 10px; color: #ffb81c; font-size: 20px; font-weight: 600; }
+@media (max-width: 575px) { .headerCta { display: none; } .siteNav { height: 62px; padding-left: 18px; } .brandPair img { height: 46px; & + img { height: 30px; } } }

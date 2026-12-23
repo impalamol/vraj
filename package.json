@@ -1,0 +1,9 @@
+{
+  "name": "vraj-behede-bavdhan",
+  "private": true,
+  "scripts": {
+    "sass": "sass --watch scss/style.scss:css/style.css --no-source-map",
+    "build": "sass scss/style.scss css/style.css --no-source-map"
+  },
+  "devDependencies": { "sass": "^1.90.0" }
+}

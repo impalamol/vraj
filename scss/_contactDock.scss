@@ -1,0 +1,23 @@
+.contactDock { position: fixed; right: 20px; bottom: 24px; z-index: 890; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.dockButton {
+  position: relative; display: flex; align-items: center; justify-content: center; min-width: 56px; height: 56px; padding: 0 16px; border: 0; border-radius: 28px; font-weight: 600; text-decoration: none; box-shadow: 0 10px 28px rgba(12, 24, 54, .32);
+  svg { flex: none; width: 24px; height: 24px; }
+  span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .45s cubic-bezier(.2, .8, .2, 1), padding .45s cubic-bezier(.2, .8, .2, 1); }
+  &:hover span, &:focus-visible span { max-width: 180px; padding-left: 10px; }
+}
+.dockWhatsapp { background: #25d366; color: #0c1836; }
+.dockCall { background: #ffb81c; color: #1d2f57; }
+.dockTop {
+  width: 56px; padding: 0; background: #f7fdff; color: #1d2f57; opacity: 0; visibility: hidden; transform: translateY(20px); transition: opacity .35s, transform .35s, visibility .35s;
+  .isScrolled & { opacity: 1; visibility: visible; transform: none; }
+  .dockRing { position: absolute; inset: 0; width: 56px; height: 56px; transform: rotate(-90deg); circle { fill: none; stroke: #ffb81c; stroke-width: 4; stroke-dasharray: 1; } }
+}
+// Keep small notes clear of the dock
+.imageNote { right: 96px; }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) { .contactDock { display: none; } .imageNote { right: 20px; } }
+@media (max-height: 560px) and (min-width: 700px) {
+  .contactDock { right: 12px; bottom: 12px; gap: 8px; }
+  .dockButton { min-width: 44px; height: 44px; padding: 0 12px; svg { width: 20px; height: 20px; } }
+  .dockTop { width: 44px; padding: 0; .dockRing { width: 44px; height: 44px; } }
+  .imageNote { right: 72px; }
+}

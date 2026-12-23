@@ -1,0 +1,30 @@
+.locationSection { position: relative; min-height: 120svh; overflow: hidden; background: linear-gradient(#5f9fd0, #cfe7f3 46%); }
+.locationSky { position: absolute; inset: 0 0 auto; height: 60%; opacity: .45; img { width: 100%; height: 120%; object-fit: cover; } }
+.locationWord { position: absolute; right: 3vw; top: 25svh; color: #fff; font-family: "Outfit", sans-serif; font-size: 12.6vw; font-weight: 600; letter-spacing: -.05em; line-height: .8; text-align: center; white-space: nowrap; }
+.locationForest { position: absolute; left: 0; bottom: 0; width: 100%; height: 78%; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; }
+.orbitStage { position: absolute; right: 0; bottom: 5svh; width: 62vw; height: 72svh; color: #fff; svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } }
+.orbitLine { fill: rgba(247, 253, 255, .07); stroke: rgba(247, 253, 255, .55); stroke-width: 1.5; stroke-dasharray: 3 8; transition: stroke .4s, fill .4s; &.isActive { fill: rgba(255, 184, 28, .24); stroke: #ffb81c; stroke-width: 3; stroke-dasharray: none; } }
+.orbitCore { position: absolute; left: 50%; top: 50%; z-index: 26; transform: translate(-50%, -50%); padding: 10px 22px; border-radius: 24px; background: #ffb81c; color: #1d2f57; font-family: "Outfit", sans-serif; font-size: 22px; font-weight: 600; box-shadow: 0 0 60px 18px rgba(255, 184, 28, .5); }
+.orbitPlace { position: absolute; left: 0; top: 0; padding: 7px 14px; border-radius: 18px; background: rgba(12, 24, 54, .62); font-size: 15px; font-weight: 500; white-space: nowrap; opacity: .85; transition: background-color .4s, color .4s; &.isActive { z-index: 25 !important; opacity: 1; background: #f7fdff; color: #1d2f57; font-weight: 700; } }
+.locationPanel {
+  position: relative; z-index: 21; width: min(36vw, 500px); margin: 30svh 0 8svh clamp(20px, 5vw, 88px); padding: clamp(26px, 2.6vw, 40px); border-radius: 36px; background: rgba(12, 24, 54, .72); color: #fff; backdrop-filter: blur(22px);
+  h2 { margin-bottom: 16px; font-size: clamp(36px, 3.5vw, 58px); }
+}
+.driveTabs { display: flex; flex-wrap: nowrap; gap: 0; margin: 24px 0 14px; padding: 5px; border-radius: 28px; background: rgba(247, 253, 255, .14); .nav-link { flex: 1; min-height: 44px; padding: 8px; border: 0; border-radius: 22px; color: #fff; font-weight: 600; &:hover { background: rgba(247, 253, 255, .14); color: #fff; } &.active { background: #ffb81c; color: #1d2f57; } } }
+.placeList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; li { padding: 7px 0; border-bottom: 1px solid rgba(247, 253, 255, .22); font-size: 16px; line-height: 1.35; } }
+.airScale { margin-top: 22px; p { margin-bottom: 6px; font-weight: 600; } }
+.airRow { display: grid; grid-template-columns: 70px minmax(0, 1fr) 70px; align-items: center; gap: 10px; padding: 3px 0; b { text-align: right; font-weight: 600; } }
+// Scale runs 0 to 200
+.airTrack { position: relative; height: 12px; border-radius: 6px; background: rgba(247, 253, 255, .16); i { position: absolute; inset-block: 0; border-radius: 6px; transform-origin: left; } }
+.airBavdhan { left: 50%; width: 7.5%; background: #a9d85a; }
+.airPune { left: 65%; width: 22%; background: #ff7a2f; }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) {
+  .locationWord { top: 14svh; left: 0; right: 0; font-size: 21vw; }
+  .locationForest { height: 86%; }
+  .orbitStage { position: relative; bottom: auto; width: 100%; height: clamp(300px, 80vw, 560px); padding-top: 0; margin-top: calc(14svh + 20vw); }
+  .orbitCore { padding: 7px 14px; font-size: 17px; }
+  .orbitPlace { font-size: 13px; padding: 5px 10px; &:not(.isActive) { display: none; } }
+  .locationPanel { width: auto; margin: 0 12px 100px; padding: 24px 20px; border-radius: 28px; h2 { font-size: clamp(32px, 8vw, 58px); } }
+}
+@media (max-height: 560px) and (min-width: 700px) { .locationPanel { width: 46vw; margin-top: 60px; margin-bottom: 40px; padding: 24px; } .orbitStage { right: 0; bottom: 30px; width: 54vw; height: 300px; } .orbitPlace { padding: 4px 9px; font-size: 12px; &:not(.isActive) { display: none; } } .orbitCore { font-size: 17px; } .locationWord { top: 84px; right: 5vw; font-size: 9vw; } }
+@media (max-width: 1199px) { .orbitPlace:not(.isActive) { display: none; } }

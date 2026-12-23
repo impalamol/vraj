@@ -1,0 +1,13 @@
+.landmarkSection { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 6svh; min-height: 125svh; padding: 100px 0 80px; overflow: hidden; background: #f7fdff; perspective: 1400px; }
+.landmarkHead { display: grid; grid-template-columns: 2fr 1fr; align-items: end; gap: 20px 60px; padding: 0 clamp(20px, 5vw, 88px); h2 { font-size: clamp(38px, 5.4vw, 96px); } }
+.landmarkWall { display: grid; gap: 22px; width: 112vw; margin-left: -6vw; }
+.landmarkRow { display: flex; gap: 22px; width: max-content; }
+.landmarkTile {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px; width: clamp(240px, 27vw, 440px); height: clamp(220px, 34svh, 340px); padding: 26px; border-radius: 28px; background: #daecf6; transition: background-color .4s;
+  img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+  p { font-weight: 600; line-height: 1.3; }
+  &:hover img { transform: scale(1.12); }
+}
+.landmarkRow:first-child .landmarkTile:nth-child(even), .landmarkRow:last-child .landmarkTile:nth-child(odd) { background: #1d2f57; color: #fff; }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) { .landmarkSection { min-height: 0; padding: 72px 0; gap: 40px; } .landmarkHead { grid-template-columns: minmax(0, 1fr); } .landmarkTile { padding: 20px; } }
+html:not(.hasMotion) .landmarkRow { flex-wrap: wrap; width: auto; padding: 0 8vw; }
