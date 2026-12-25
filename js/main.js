@@ -190,9 +190,8 @@
   };
   showEarly(0);
 
-  /* Enquiry form: static site, so it hands the details to WhatsApp or the visitor's email app */
+  /* Enquiry form: static site, so it hands the details to WhatsApp */
   const salesNumber = '919071204343';
-  const salesEmail = 'punesales@vrajindia.com';
   const enquiryForm = find('#enquiryForm');
   const enquiryNote = find('#enquiryNote');
   const mobileDigits = (value) => value.replace(/\D/g, '').replace(/^(?:91|0)(?=\d{10}$)/, '');
@@ -216,14 +215,8 @@
     const lines = [`Hello, I am interested in a ${home} at the VRAJ and Behede development in Bavdhan.`, '', `Name: ${data.get('name').trim()}`, `Mobile: ${mobileDigits(data.get('phone'))}`];
     if (data.get('message').trim()) lines.push(`Message: ${data.get('message').trim()}`);
     lines.push('', 'Please share availability, pricing and a time for a site visit.');
-    const text = encodeURIComponent(lines.join('\n'));
-    if (event.submitter && event.submitter.value === 'email') {
-      location.href = `mailto:${salesEmail}?subject=${encodeURIComponent(`Interest in a ${home} at Bavdhan`)}&body=${text}`;
-      enquiryNote.textContent = `Your email app should be open. If it is not, write to ${salesEmail}.`;
-    } else {
-      window.open(`https://wa.me/${salesNumber}?text=${text}`, '_blank', 'noopener');
-      enquiryNote.textContent = 'WhatsApp should be open in a new tab. Press send there to finish.';
-    }
+    window.open(`https://wa.me/${salesNumber}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    enquiryNote.textContent = 'WhatsApp should be open in a new tab. Press send there to finish.';
   });
 
   /* Go to top, with a ring that shows how far down the page you are */
@@ -276,13 +269,16 @@
     .to('.heroShade', { opacity: 0.35 }, 0)
     .to('.heroIntro', { y: -140, autoAlpha: 0, duration: 0.45 }, 0);
 
-  /* Story: words light up while photos drift past at their own speed */
-  const scrubText = find('.scrubText');
-  scrubText.innerHTML = scrubText.textContent.trim().split(/\s+/).map((word) => `<span>${word}</span>`).join(' ');
-  gsap.fromTo('.scrubText span', { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.storySection', start: 'top 45%', end: 'bottom 85%', scrub: true } });
-  findAll('.storyFloat').forEach((figure) => {
-    gsap.fromTo(figure, { y: () => innerHeight * -0.5 * figure.dataset.speed }, { y: () => innerHeight * 0.9 * figure.dataset.speed, ease: 'none', scrollTrigger: { trigger: '.storySection', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
-    gsap.fromTo(find('img', figure), { yPercent: -12, scale: 1.25 }, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: figure, start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* About: the photos open up, then drift at different depths */
+  gsap.from('.aboutPhoto', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.1, stagger: 0.15, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: '.aboutCollage', start: 'top 75%' } });
+  gsap.from('.aboutBadge', { scale: 0, duration: 0.8, delay: 0.7, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.aboutCollage', start: 'top 75%' } });
+  gsap.from('.aboutText > *', { x: -60, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.aboutText', start: 'top 75%' } });
+  const aboutScrub = { trigger: '.aboutSection', start: 'top bottom', end: 'bottom top', scrub: true };
+  findAll('.aboutCollage [data-rise]').forEach((node) => {
+    const rise = Number(node.dataset.rise) * (phoneLayout.matches ? 0.4 : 1);
+    if (rise) gsap.fromTo(node, { y: rise }, { y: -rise, ease: 'none', scrollTrigger: aboutScrub });
+    const photo = find('img', node);
+    if (photo) gsap.fromTo(photo, { yPercent: -7, scale: 1.16 }, { yPercent: 7, ease: 'none', scrollTrigger: aboutScrub });
   });
 
   /* Tour: fly through the window of one room into the next scene */
@@ -340,13 +336,12 @@
   gsap.fromTo('.locationSky img', { yPercent: -10 }, { yPercent: 10, ease: 'none', scrollTrigger: locationScrub });
   gsap.from('.airTrack i', { scaleX: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.airScale', start: 'top 92%' } });
 
-  /* Builders: sky, giant name, tower, card */
+  /* Builders: photo, tower and text move at different speeds */
   findAll('.builderPanel').forEach((panel) => {
     const enter = { trigger: panel, start: 'top bottom', end: 'top top', scrub: true };
     gsap.fromTo(find('.builderBack', panel), { yPercent: -14 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
-    gsap.fromTo(find('.builderWord', panel), { yPercent: -60 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
-    gsap.fromTo(find('.builderTower', panel), { yPercent: 38 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
-    gsap.from(find('.builderCard', panel), { y: 120, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: panel, start: 'top 40%' } });
+    gsap.fromTo(find('.builderTower', panel), { yPercent: 26 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
+    gsap.from(findAll('.builderInfo > *', panel), { y: 60, opacity: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out', scrollTrigger: { trigger: panel, start: 'top 40%' } });
   });
   // Dim with an overlay: animating a CSS filter from "none" starts at black
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.builderBehede', start: 'top bottom', end: 'top top', scrub: true } })
@@ -361,7 +356,7 @@
   /* Fleet: figures run past behind the lead tanker as it drives forward */
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.fleetSection', start: 'top top', end: '+=220%', pin: true, scrub: 0.4, invalidateOnRefresh: true } })
     .fromTo('.fleetLine', { x: () => innerWidth * 0.55 }, { x: () => innerWidth - find('.fleetLine').scrollWidth - 40, duration: 1 }, 0)
-    .fromTo('.fleetTruck', { scale: 1.02 }, { scale: 1.32, duration: 1 }, 0)
+    .fromTo('.fleetTruck', { scale: 1 }, { scale: 1.16, duration: 1 }, 0)
     .fromTo('.fleetFront', { scale: 1 }, { scale: 1.08, duration: 1 }, 0)
     .fromTo('.fleetSky', { xPercent: 0 }, { xPercent: -8, duration: 1 }, 0);
 

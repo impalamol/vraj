@@ -1,16 +1,26 @@
-.earlySection { position: relative; z-index: 1; height: 100svh; min-height: 640px; overflow: hidden; background: #ffb81c; color: #1d2f57; text-align: center; }
-.earlyHead { padding: clamp(84px, 13svh, 130px) 20px 0; h2 { font-size: clamp(22px, 2vw, 32px); } p { margin-top: 6px; font-weight: 500; } }
-.earlySteps { position: relative; z-index: 2; height: 30svh; margin-top: 3svh; }
+// Text and wheel live in separate grid cells, so they can never overlap
+.earlySection { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); height: 100svh; min-height: 560px; overflow: hidden; background: #ffb81c; color: #1d2f57; }
+.earlyText { position: relative; z-index: 2; align-self: center; padding-left: clamp(20px, 5vw, 88px); }
+.earlyHead { h2 { font-size: clamp(22px, 2vw, 34px); } p { margin-top: 6px; font-weight: 500; } }
+.earlySteps { display: grid; margin: clamp(20px, 5svh, 56px) 0 clamp(20px, 4svh, 44px); }
 .earlyStep {
-  position: absolute; inset: 0 20px auto; opacity: 0; visibility: hidden; transform: translateY(70px) scale(.94); transition: opacity .4s, transform .6s cubic-bezier(.2, .8, .2, 1), visibility .4s;
-  h3 { max-width: 11em; margin: 0 auto 16px; font-size: clamp(42px, 7.2vw, 128px); font-weight: 600; letter-spacing: -.045em; line-height: .92; }
-  p { max-width: 46ch; margin: auto; font-size: 20px; }
+  grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(60px); transition: opacity .4s, transform .6s cubic-bezier(.2, .8, .2, 1), visibility .4s;
+  h3 { margin-bottom: 18px; font-size: min(6.2vw, 14svh); font-weight: 600; letter-spacing: -.045em; line-height: .94; }
+  p { max-width: 42ch; font-size: 20px; }
   &.isCurrent { opacity: 1; visibility: visible; transform: none; }
 }
-.sunDial { position: absolute; left: 50%; top: 53svh; width: max(80vw, 110svh); margin-left: calc(max(80vw, 110svh) / -2); overflow: visible; pointer-events: none; }
+.earlyWheel { position: relative; }
+// Turned a quarter so the lit ray points at the text
+.sunDial { position: absolute; left: 14%; top: 50%; width: min(112svh, 78vw); height: auto; margin-top: calc(min(112svh, 78vw) / -2); overflow: visible; rotate: -90deg; pointer-events: none; }
 .dialRay { fill: #ffcf5e; transition: fill .4s; &.isActive { fill: #1d2f57; } }
 .dialCore { fill: #f7fdff; }
-.earlyCta { box-shadow: 0 0 0 4px #f7fdff, 0 14px 34px rgba(12, 24, 54, .35); position: absolute; left: 50%; bottom: 6svh; z-index: 3; translate: -50% 0; }
-html:not(.hasMotion) { .earlySection { height: auto; padding-bottom: 130px; } .earlySteps { height: auto; } .earlyStep { position: static; margin-bottom: 40px; opacity: 1; visibility: visible; transform: none; h3 { font-size: 40px; } } .sunDial { display: none; } }
-@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) { .earlySection { min-height: 560px; } .earlyHead { padding-top: max(56px, 9svh); } .earlySteps { height: 34svh; margin-top: 5svh; } .earlyStep { h3 { font-size: clamp(38px, 11vw, 92px); } p { font-size: clamp(17px, 2.5vw, 22px); } } .sunDial { top: 58svh; width: 130vw; margin-left: -65vw; } .earlyCta { display: none; } }
-@media (max-height: 560px) and (min-width: 700px) { .earlySection { min-height: 0; } .earlyHead { padding-top: 24px; h2 { font-size: 20px; } p { font-size: 15px; } } .earlySteps { height: auto; margin-top: 14px; } .earlyStep { h3 { max-width: none; margin-bottom: 8px; font-size: 40px; } p { max-width: 60ch; font-size: 16px; } } .sunDial { top: 60svh; } .earlyCta { bottom: 16px; min-height: 46px; padding: 8px 22px; } }
+html:not(.hasMotion) { .earlySection { height: auto; padding: 80px 0; } .earlyStep { grid-area: auto; margin-bottom: 36px; opacity: 1; visibility: visible; transform: none; h3 { font-size: 40px; } } }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) {
+  .earlySection { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); text-align: center; }
+  .earlyText { padding: max(56px, 9svh) 20px 0; }
+  .earlySteps { margin: 5svh 0 0; }
+  .earlyStep { h3 { font-size: clamp(36px, 10.6vw, 92px); } p { margin: auto; font-size: clamp(17px, 2.5vw, 22px); } }
+  .earlyCta { display: none; }
+  .sunDial { left: 50%; top: 28px; width: 130vw; margin: 0 0 0 -65vw; rotate: 0deg; }
+}
+@media (max-height: 560px) and (min-width: 700px) { .earlySection { min-height: 0; } .earlyHead { h2 { font-size: 19px; } p { font-size: 14px; } } .earlySteps { margin: 14px 0; } .earlyStep { h3 { margin-bottom: 8px; font-size: 38px; } p { font-size: 15px; } } .earlyCta { min-height: 46px; padding: 8px 22px; } }

@@ -5,14 +5,14 @@
 .tourCaption {
   position: absolute; left: 0; bottom: 0; z-index: 5; width: 100%; padding: 220px clamp(20px, 5vw, 88px) clamp(36px, 8svh, 84px);
   background: linear-gradient(transparent, rgba(12, 24, 54, .86) 78%);
-  h2 { max-width: 11em; margin-bottom: 18px; font-size: clamp(42px, 7vw, 124px); }
+  h3 { max-width: 11em; margin-bottom: 18px; font-size: clamp(42px, 7vw, 124px); }
   p { max-width: 50ch; font-size: 19px; }
 }
 .hasMotion {
   .tourStage { height: 100svh; min-height: 600px; overflow: hidden; }
   .tourScene { position: absolute; inset: 0; height: auto; min-height: 0; }
 }
-html:not(.hasMotion) .tourCaptionSky { bottom: auto; top: 0; padding: 120px clamp(20px, 5vw, 88px); background: linear-gradient(rgba(12, 24, 54, .86), transparent); h2 { font-size: 48px; } }
-@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) { .tourCaption { padding: 160px 20px 104px; h2 { font-size: clamp(34px, 9.4vw, 76px); margin-bottom: 12px; } p { font-size: clamp(16px, 2.3vw, 20px); } } }
+html:not(.hasMotion) .tourCaptionSky { bottom: auto; top: 0; padding: 120px clamp(20px, 5vw, 88px); background: linear-gradient(rgba(12, 24, 54, .86), transparent); h3 { font-size: 48px; } }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) { .tourCaption { padding: 160px 20px 104px; h3 { font-size: clamp(34px, 9.4vw, 76px); margin-bottom: 12px; } p { font-size: clamp(16px, 2.3vw, 20px); } } }
 html:not(.hasMotion) .tourLiving { background: url("../assets/img/woodland.webp") 60% 50% / cover; }
-@media (max-height: 560px) and (min-width: 700px) { .tourStage, .tourScene { min-height: 0 !important; } .tourCaption { padding: 90px 80px 22px 5vw; h2 { max-width: 16em; margin-bottom: 8px; font-size: 32px; } p { max-width: 70ch; font-size: 15px; } } }
+@media (max-height: 560px) and (min-width: 700px) { .tourStage, .tourScene { min-height: 0 !important; } .tourCaption { padding: 90px 80px 22px 5vw; h3 { max-width: 16em; margin-bottom: 8px; font-size: 32px; } p { max-width: 70ch; font-size: 15px; } } }

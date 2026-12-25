@@ -440,8 +440,16 @@ a {
   max-width: 560px;
 }
 .heroIntro h1 {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   font-size: clamp(34px, 3.5vw, 58px);
+}
+.heroIntro h1 span {
+  display: block;
+  margin-top: 14px;
+  color: #ffcb55;
+  font-size: 0.5em;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 .heroIntro p {
   margin-bottom: 26px;
@@ -548,102 +556,225 @@ a {
     font-size: 15px;
   }
 }
-.storySection {
+@media (min-width: 1000px) and (min-height: 561px) and (max-height: 780px) {
+  .heroIntro {
+    max-width: 640px;
+    bottom: 32px;
+  }
+  .heroIntro h1 {
+    margin-bottom: 10px;
+    font-size: 38px;
+  }
+  .heroIntro h1 span {
+    margin-top: 8px;
+    font-size: 20px;
+  }
+  .heroIntro p {
+    margin-bottom: 18px;
+    font-size: 17px;
+  }
+}
+.aboutSection {
   position: relative;
-  min-height: 230svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  min-height: 100svh;
+  padding: 72px max(96px, 6vw) 72px clamp(20px, 5vw, 88px);
   overflow: clip;
   background: #f7fdff;
 }
 
-.storyText {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
+.aboutText h2 {
+  margin-bottom: 24px;
+  font-size: clamp(42px, 5vw, 100px);
+  line-height: 0.98;
+}
+.aboutText h2 span {
+  display: block;
+}
+
+.aboutLead {
+  max-width: 46ch;
+  font-size: clamp(17px, 1.3vw, 22px);
+}
+
+.aboutGroups {
+  max-width: 620px;
+  margin: clamp(20px, 4svh, 40px) 0;
+}
+.aboutGroups li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  height: 100svh;
-  padding: 0 clamp(20px, 5vw, 88px);
-  pointer-events: none;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid #a6c2e4;
 }
-
-.scrubText {
-  max-width: 13em;
-  font-size: clamp(36px, 4.7vw, 90px);
+.aboutGroups li:last-child {
+  border-bottom: 1px solid #a6c2e4;
+}
+.aboutGroups img {
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+}
+.aboutGroups li:first-child img {
+  height: 58px;
+}
+.aboutGroups p {
   font-weight: 500;
-  line-height: 1.04;
-  text-align: center;
+  line-height: 1.4;
 }
 
-.storyFloat {
-  position: absolute;
-  z-index: 1;
-  overflow: hidden;
-  border-radius: 28px;
+.aboutCollage {
+  position: relative;
+  height: min(82svh, 860px);
+  min-height: 480px;
 }
-.storyFloat img {
+
+.aboutPhoto {
+  position: absolute;
+  overflow: hidden;
+}
+.aboutPhoto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.storyFloatOne {
-  left: -6vw;
-  top: 44svh;
-  width: 24vw;
-  height: 46svh;
+.aboutArch {
+  left: 0;
+  top: 0;
+  width: 56%;
+  height: 100%;
+  border-radius: 400px 400px 32px 32px;
 }
 
-.storyFloatTwo {
-  right: -3vw;
-  top: 104svh;
-  width: 21vw;
-  height: 58svh;
+.aboutCourt {
+  right: 0;
+  bottom: 7%;
+  width: 52%;
+  height: 40%;
+  border: 10px solid #f7fdff;
+  border-radius: 40px;
+}
+.aboutCourt img {
+  object-position: 62% 50%;
 }
 
-.storyFloatThree {
-  left: 3vw;
-  top: 172svh;
-  width: 15vw;
-  height: 19vw;
-  border-radius: 50% 50% 28px 28px;
+.aboutWoods {
+  right: 0;
+  top: 9%;
+  width: 38%;
+  height: 36%;
+  border-radius: 32px 32px 32px 140px;
+}
+
+.aboutBadge {
+  position: absolute;
+  left: 42%;
+  top: 38%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(124px, 10.5vw, 176px);
+  aspect-ratio: 1;
+  padding: 12px;
+  border-radius: 50%;
+  background: #ffb81c;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.aboutBadge strong {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(42px, 3.8vw, 66px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 @media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) {
-  .storySection {
-    min-height: 200svh;
+  .aboutSection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    min-height: 0;
+    padding: 80px 20px 72px;
   }
-  .scrubText {
-    font-size: min(9.4vw, 66px);
+  .aboutText h2 {
+    margin-bottom: 18px;
+    font-size: clamp(36px, 11.6vw, 92px);
   }
-  .storyFloat {
-    opacity: 0.28;
+  .aboutGroups li {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 16px;
   }
-  .storyFloatOne {
-    width: 56vw;
-    height: 26svh;
-    top: 26svh;
+  .aboutGroups img {
+    height: 38px;
   }
-  .storyFloatTwo {
-    width: 46vw;
-    height: 30svh;
-    right: -4vw;
-    top: 128svh;
+  .aboutCollage {
+    height: 118vw;
+    min-height: 0;
+    max-height: 860px;
   }
-  .storyFloatThree {
-    width: 40vw;
-    height: 40vw;
-    left: 4vw;
-    top: 170svh;
+  .aboutCourt {
+    width: 58%;
+    height: 36%;
+    border-width: 8px;
+    border-radius: 32px;
+  }
+  .aboutBadge {
+    left: 40%;
+    top: 36%;
+    width: 31vw;
+    max-width: 190px;
+    font-size: clamp(14px, 3.7vw, 19px);
+  }
+  .aboutBadge strong {
+    font-size: clamp(36px, 10vw, 66px);
   }
 }
-html:not(.hasMotion) .storySection {
-  min-height: 0;
+@media (max-height: 560px) and (min-width: 700px) {
+  .aboutSection {
+    gap: 28px;
+    min-height: 0;
+    padding: 36px 76px 36px 5vw;
+  }
+  .aboutText h2 {
+    margin-bottom: 12px;
+    font-size: 34px;
+  }
+  .aboutLead {
+    font-size: 15px;
+  }
+  .aboutGroups {
+    margin: 14px 0;
+  }
+  .aboutGroups li {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 14px;
+    padding: 8px 0;
+    font-size: 14px;
+  }
+  .aboutGroups img, .aboutGroups li:first-child img {
+    height: 34px;
+  }
+  .aboutCollage {
+    height: 340px;
+    min-height: 0;
+  }
+  .aboutBadge {
+    width: 104px;
+    font-size: 13px;
+  }
+  .aboutBadge strong {
+    font-size: 32px;
+  }
 }
-html:not(.hasMotion) .storySection .storyFloat {
-  display: none;
-}
-
 .tourSection {
   background: #0c1836;
   color: #fff;
@@ -679,7 +810,7 @@ html:not(.hasMotion) .storySection .storyFloat {
   padding: 220px clamp(20px, 5vw, 88px) clamp(36px, 8svh, 84px);
   background: linear-gradient(transparent, rgba(12, 24, 54, 0.86) 78%);
 }
-.tourCaption h2 {
+.tourCaption h3 {
   max-width: 11em;
   margin-bottom: 18px;
   font-size: clamp(42px, 7vw, 124px);
@@ -707,7 +838,7 @@ html:not(.hasMotion) .tourCaptionSky {
   padding: 120px clamp(20px, 5vw, 88px);
   background: linear-gradient(rgba(12, 24, 54, 0.86), transparent);
 }
-html:not(.hasMotion) .tourCaptionSky h2 {
+html:not(.hasMotion) .tourCaptionSky h3 {
   font-size: 48px;
 }
 
@@ -715,7 +846,7 @@ html:not(.hasMotion) .tourCaptionSky h2 {
   .tourCaption {
     padding: 160px 20px 104px;
   }
-  .tourCaption h2 {
+  .tourCaption h3 {
     font-size: clamp(34px, 9.4vw, 76px);
     margin-bottom: 12px;
   }
@@ -734,7 +865,7 @@ html:not(.hasMotion) .tourLiving {
   .tourCaption {
     padding: 90px 80px 22px 5vw;
   }
-  .tourCaption h2 {
+  .tourCaption h3 {
     max-width: 16em;
     margin-bottom: 8px;
     font-size: 32px;
@@ -792,7 +923,7 @@ html:not(.hasMotion) .tourLiving {
   line-height: 0.86;
   white-space: nowrap;
 }
-.factStep h2 {
+.factStep h3 {
   margin: 18px 0 14px;
   color: #ffcb55;
   font-size: clamp(28px, 3vw, 50px);
@@ -876,7 +1007,7 @@ html:not(.hasMotion) .tourLiving {
   .factStep strong, .factStep:nth-child(2) strong, .factStep:nth-child(4) strong {
     font-size: clamp(62px, 19vw, 150px);
   }
-  .factStep h2, .factStep:nth-child(2) h2, .factStep:nth-child(4) h2 {
+  .factStep h3, .factStep:nth-child(2) h3, .factStep:nth-child(4) h3 {
     margin: 8px 0 6px;
     font-size: clamp(24px, 6.4vw, 44px);
   }
@@ -911,7 +1042,7 @@ html:not(.hasMotion) .tourLiving {
   .factStep strong, .factStep:nth-child(2) strong, .factStep:nth-child(4) strong {
     font-size: 76px;
   }
-  .factStep h2, .factStep:nth-child(2) h2, .factStep:nth-child(4) h2 {
+  .factStep h3, .factStep:nth-child(2) h3, .factStep:nth-child(4) h3 {
     margin: 6px 0 4px;
     font-size: 24px;
   }
@@ -1243,104 +1374,113 @@ html:not(.hasMotion) .tourLiving {
 .builderPanel {
   position: sticky;
   top: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   height: 100svh;
-  min-height: 660px;
+  min-height: 640px;
   overflow: hidden;
-  color: #fff;
   transform-origin: 50% 100%;
 }
 
-.builderBack {
+.builderVraj {
+  background: #1d2f57;
+  color: #fff;
+}
+
+.builderBehede {
+  background: #f7fdff;
+  color: #1d2f57;
+}
+.builderBehede .builderStage {
+  order: 2;
+  margin: 0 max(96px, 6vw) 0 0;
+}
+.builderBehede .builderInfo {
+  padding: 40px clamp(32px, 5vw, 96px) 40px clamp(20px, 5vw, 88px);
+}
+
+.builderStage {
+  position: relative;
+  margin-left: clamp(20px, 5vw, 88px);
+}
+
+.builderFrame {
   position: absolute;
-  inset: 0;
+  inset: 17svh 0 7svh;
+  overflow: hidden;
+  border-radius: 36px;
+}
+
+.builderBack {
   width: 100%;
   height: 116%;
   object-fit: cover;
   object-position: 50% 100%;
 }
 
-.builderWord {
+.builderClip {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 13svh;
-  font-family: "Outfit", sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.8;
-  white-space: nowrap;
-}
-
-.builderVraj .builderWord {
-  padding-left: 4vw;
-  font-size: 38.5vw;
-}
-
-.builderBehede .builderWord {
-  padding-left: 3vw;
-  font-size: 28.5vw;
+  inset: 0 0 7svh;
+  overflow: hidden;
+  border-radius: 0 0 36px 36px;
 }
 
 .builderTower {
   position: absolute;
+  left: 50%;
   width: auto;
-  filter: drop-shadow(0 20px 60px rgba(12, 24, 54, 0.45));
+  max-width: none;
+  translate: -50% 0;
 }
 
 .builderVraj .builderTower {
-  left: 23vw;
-  bottom: -24svh;
-  height: 118svh;
+  bottom: -26%;
+  height: 118%;
 }
 
 .builderBehede .builderTower {
-  left: 13vw;
-  bottom: -20svh;
-  height: 108svh;
+  bottom: -16%;
+  height: 107%;
 }
 
-.builderPanel::after {
-  content: "";
-  position: absolute;
-  inset: 58% 0 0;
-  background: linear-gradient(transparent, rgba(12, 24, 54, 0.8));
+.builderInfo {
+  align-self: center;
+  padding: 40px max(96px, 6vw) 40px clamp(32px, 5vw, 96px);
 }
-
-.builderCard {
-  position: absolute;
-  right: max(96px, 5vw);
-  bottom: clamp(16px, 5svh, 56px);
-  z-index: 2;
-  width: min(42vw, 560px);
-  padding: clamp(24px, 2.6vw, 40px);
-  border-radius: 36px;
-  background: rgba(12, 24, 54, 0.66);
-  backdrop-filter: blur(22px);
-}
-.builderCard > img {
+.builderInfo > img {
   box-sizing: content-box;
   width: auto;
-  height: 46px;
-  margin-bottom: 20px;
+  height: 58px;
+  margin-bottom: 26px;
   padding: 8px 14px;
   border-radius: 16px;
   background: #f7fdff;
 }
-.builderCard h2 {
-  margin-bottom: 14px;
-  font-size: clamp(28px, 2.7vw, 44px);
+.builderInfo h3 {
+  margin-bottom: 20px;
+  font-size: clamp(34px, 3.9vw, 72px);
+}
+.builderInfo p {
+  max-width: 54ch;
+  font-size: 18px;
+}
+
+.builderBehede .builderInfo > img {
+  padding-left: 0;
 }
 
 .milestoneList {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px 24px;
-  margin-top: 22px;
+  gap: 0 32px;
+  margin-top: 30px;
 }
 .milestoneList div {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
+  padding: 16px 0;
+  border-top: 1px solid rgba(166, 194, 228, 0.5);
 }
 .milestoneList dt {
   font-weight: 500;
@@ -1350,59 +1490,17 @@ html:not(.hasMotion) .tourLiving {
   margin: 0;
   color: #ffcb55;
   font-family: "Outfit", sans-serif;
-  font-size: clamp(38px, 3.6vw, 60px);
+  font-size: clamp(38px, 3.8vw, 66px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) {
-  .builderPanel {
-    top: min(0px, 100svh - 760px);
-    min-height: 760px;
-  }
-  .builderVraj .builderTower {
-    left: 36vw;
-    bottom: auto;
-    top: 76px;
-    height: 78svh;
-    min-height: 560px;
-  }
-  .builderBehede .builderTower {
-    left: 24vw;
-    bottom: auto;
-    top: 84px;
-    height: 62svh;
-    min-height: 470px;
-  }
-  .builderWord {
-    top: 92px;
-  }
-  .builderCard {
-    left: 12px;
-    right: 12px;
-    bottom: 86px;
-    width: auto;
-    max-width: 620px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 28px;
-    font-size: 16px;
-    line-height: 1.45;
-  }
-  .builderCard > img {
-    height: 34px;
-    margin-bottom: 14px;
-  }
-  .milestoneList {
-    gap: 10px 16px;
-    margin-top: 14px;
-  }
-  .milestoneList dd {
-    font-size: 34px;
-  }
+.builderBehede .milestoneList dd {
+  color: #1d2f57;
 }
+
 .builderDim {
   position: absolute;
   inset: 0;
@@ -1412,35 +1510,91 @@ html:not(.hasMotion) .tourLiving {
   pointer-events: none;
 }
 
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) {
+  .builderPanel {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    padding: 20px 20px 64px;
+  }
+  .builderStage, .builderBehede .builderStage {
+    order: 0;
+    height: 54svh;
+    min-height: 340px;
+    margin: 0;
+  }
+  .builderFrame {
+    inset: 9svh 0 0;
+    border-radius: 28px;
+  }
+  .builderClip {
+    inset: 0;
+    border-radius: 0 0 28px 28px;
+  }
+  .builderInfo, .builderBehede .builderInfo {
+    padding: 28px 0 0;
+  }
+  .builderInfo > img {
+    height: 46px;
+    margin-bottom: 18px;
+  }
+  .builderInfo h3 {
+    margin-bottom: 14px;
+    font-size: clamp(32px, 8.4vw, 60px);
+  }
+  .builderInfo p {
+    font-size: clamp(16px, 2.3vw, 20px);
+  }
+  .milestoneList {
+    gap: 0 20px;
+    margin-top: 22px;
+  }
+  .milestoneList dd {
+    font-size: clamp(36px, 10vw, 64px);
+  }
+}
 @media (max-height: 560px) and (min-width: 700px) {
   .builderPanel {
     position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
     height: auto;
     min-height: 0;
-    padding: 32px 76px 32px 0;
+    padding: 24px 0;
   }
-  .builderCard {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: 50vw;
-    padding: 24px;
+  .builderInfo, .builderBehede .builderInfo {
+    padding: 0 76px 0 28px;
   }
-  .builderVraj .builderTower {
-    bottom: -30%;
-    height: 118%;
-    left: 14vw;
+  .builderInfo > img, .builderBehede .builderInfo > img {
+    height: 40px;
+    margin-bottom: 12px;
   }
-  .builderBehede .builderTower {
-    bottom: -24%;
-    height: 112%;
-    left: 8vw;
+  .builderInfo h3, .builderBehede .builderInfo h3 {
+    margin-bottom: 10px;
+    font-size: 26px;
   }
-  .builderWord {
-    top: 24px;
+  .builderInfo p, .builderBehede .builderInfo p {
+    font-size: 15px;
+  }
+  .builderBehede .builderInfo {
+    padding: 0 28px 0 5vw;
+  }
+  .builderFrame {
+    inset: 40px 0 0;
+  }
+  .builderClip {
+    inset: 0;
+  }
+  .milestoneList {
+    margin-top: 14px;
+  }
+  .milestoneList div {
+    padding: 8px 0;
+  }
+  .milestoneList dt {
+    font-size: 14px;
+  }
+  .milestoneList dd {
+    font-size: 30px;
   }
 }
 .fleetSection {
@@ -1474,42 +1628,44 @@ html:not(.hasMotion) .tourLiving {
   transform-origin: 68% 78%;
 }
 
+.fleetSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(45, 22, 14, 0.82), rgba(45, 22, 14, 0.5) 30%, transparent 52%), radial-gradient(72% 80% at 0 100%, rgba(45, 22, 14, 0.96) 25%, transparent);
+  pointer-events: none;
+}
+
 .fleetLine {
   position: absolute;
   left: 0;
-  top: 47svh;
+  top: max(96px, 13svh);
+  z-index: 2;
   display: flex;
-  gap: 7vw;
+  gap: 6vw;
   width: max-content;
   font-family: "Outfit", sans-serif;
-  font-size: clamp(90px, 16vw, 270px);
+  font-size: min(13vw, 23svh);
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
   white-space: nowrap;
 }
 
-.fleetSection::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(55% 70% at 0 12%, rgba(58, 28, 14, 0.82), transparent);
-  pointer-events: none;
-}
-
 .fleetText {
   position: absolute;
   z-index: 2;
   left: clamp(20px, 5vw, 88px);
-  top: 15svh;
-  max-width: 520px;
-  text-shadow: 0 2px 24px rgba(70, 30, 10, 0.55);
+  bottom: clamp(32px, 8svh, 88px);
+  max-width: min(40vw, 620px);
 }
 .fleetText h2 {
   margin-bottom: 16px;
-  font-size: clamp(36px, 4.2vw, 72px);
+  font-size: clamp(34px, 4.2vw, 76px);
 }
 .fleetText p {
+  max-width: 46ch;
   font-size: 18px;
 }
 
@@ -1523,50 +1679,54 @@ html:not(.hasMotion) .fleetLine {
 }
 
 @media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) {
-  .fleetLayer {
-    object-position: 66% 100%;
-  }
-  .fleetLine {
-    top: 41svh;
-    font-size: clamp(60px, 17vw, 150px);
-  }
-  .fleetText {
-    top: max(48px, 7svh);
-    right: 20px;
-  }
-  .fleetText h2 {
-    margin-bottom: 12px;
-    font-size: clamp(32px, 8.4vw, 64px);
-  }
-  .fleetText p {
-    font-size: clamp(16px, 2.3vw, 20px);
-    line-height: 1.45;
-  }
   .fleetSection {
     min-height: 560px;
   }
   .fleetSection::after {
-    background: linear-gradient(rgba(45, 22, 14, 0.88), rgba(45, 22, 14, 0.6) 38%, transparent 58%);
+    background: linear-gradient(rgba(45, 22, 14, 0.9), rgba(45, 22, 14, 0.72) 40%, transparent 60%);
+  }
+  .fleetLayer {
+    object-position: 66% 100%;
+    transform-origin: 68% 100%;
+  }
+  .fleetLine {
+    top: 7svh;
+    font-size: 19vw;
+  }
+  .fleetText {
+    top: calc(9svh + 21vw);
+    right: 20px;
+    bottom: auto;
+    max-width: none;
+  }
+  .fleetText h2 {
+    margin-bottom: 12px;
+    font-size: clamp(30px, 8.2vw, 64px);
+  }
+  .fleetText p {
+    font-size: clamp(16px, 2.3vw, 20px);
+    line-height: 1.45;
   }
 }
 @media (max-height: 560px) and (min-width: 700px) {
   .fleetSection {
     min-height: 0;
   }
+  .fleetLine {
+    top: 5svh;
+    font-size: 24svh;
+  }
   .fleetText {
-    top: 24px;
-    max-width: 46vw;
+    bottom: 20px;
+    max-width: 48vw;
   }
   .fleetText h2 {
     margin-bottom: 8px;
-    font-size: 28px;
+    font-size: 26px;
   }
   .fleetText p {
     font-size: 15px;
-  }
-  .fleetLine {
-    top: 50svh;
-    font-size: 84px;
+    line-height: 1.4;
   }
 }
 .landmarkSection {
@@ -1873,19 +2033,24 @@ html:not(.hasMotion) .landmarkRow {
 .earlySection {
   position: relative;
   z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   height: 100svh;
-  min-height: 640px;
+  min-height: 560px;
   overflow: hidden;
   background: #ffb81c;
   color: #1d2f57;
-  text-align: center;
 }
 
-.earlyHead {
-  padding: clamp(84px, 13svh, 130px) 20px 0;
+.earlyText {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  padding-left: clamp(20px, 5vw, 88px);
 }
+
 .earlyHead h2 {
-  font-size: clamp(22px, 2vw, 32px);
+  font-size: clamp(22px, 2vw, 34px);
 }
 .earlyHead p {
   margin-top: 6px;
@@ -1893,31 +2058,26 @@ html:not(.hasMotion) .landmarkRow {
 }
 
 .earlySteps {
-  position: relative;
-  z-index: 2;
-  height: 30svh;
-  margin-top: 3svh;
+  display: grid;
+  margin: clamp(20px, 5svh, 56px) 0 clamp(20px, 4svh, 44px);
 }
 
 .earlyStep {
-  position: absolute;
-  inset: 0 20px auto;
+  grid-area: 1 / 1;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(70px) scale(0.94);
+  transform: translateY(60px);
   transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.4s;
 }
 .earlyStep h3 {
-  max-width: 11em;
-  margin: 0 auto 16px;
-  font-size: clamp(42px, 7.2vw, 128px);
+  margin-bottom: 18px;
+  font-size: min(6.2vw, 14svh);
   font-weight: 600;
   letter-spacing: -0.045em;
-  line-height: 0.92;
+  line-height: 0.94;
 }
 .earlyStep p {
-  max-width: 46ch;
-  margin: auto;
+  max-width: 42ch;
   font-size: 20px;
 }
 .earlyStep.isCurrent {
@@ -1926,13 +2086,19 @@ html:not(.hasMotion) .landmarkRow {
   transform: none;
 }
 
+.earlyWheel {
+  position: relative;
+}
+
 .sunDial {
   position: absolute;
-  left: 50%;
-  top: 53svh;
-  width: max(80vw, 110svh);
-  margin-left: calc(max(80vw, 110svh) / -2);
+  left: 14%;
+  top: 50%;
+  width: min(112svh, 78vw);
+  height: auto;
+  margin-top: calc(min(112svh, 78vw) / -2);
   overflow: visible;
+  rotate: -90deg;
   pointer-events: none;
 }
 
@@ -1948,25 +2114,13 @@ html:not(.hasMotion) .landmarkRow {
   fill: #f7fdff;
 }
 
-.earlyCta {
-  box-shadow: 0 0 0 4px #f7fdff, 0 14px 34px rgba(12, 24, 54, 0.35);
-  position: absolute;
-  left: 50%;
-  bottom: 6svh;
-  z-index: 3;
-  translate: -50% 0;
-}
-
 html:not(.hasMotion) .earlySection {
   height: auto;
-  padding-bottom: 130px;
-}
-html:not(.hasMotion) .earlySteps {
-  height: auto;
+  padding: 80px 0;
 }
 html:not(.hasMotion) .earlyStep {
-  position: static;
-  margin-bottom: 40px;
+  grid-area: auto;
+  margin-bottom: 36px;
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -1974,67 +2128,58 @@ html:not(.hasMotion) .earlyStep {
 html:not(.hasMotion) .earlyStep h3 {
   font-size: 40px;
 }
-html:not(.hasMotion) .sunDial {
-  display: none;
-}
 
 @media (max-width: 1023px) and (orientation: portrait), (max-width: 699px) {
   .earlySection {
-    min-height: 560px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    text-align: center;
   }
-  .earlyHead {
-    padding-top: max(56px, 9svh);
+  .earlyText {
+    padding: max(56px, 9svh) 20px 0;
   }
   .earlySteps {
-    height: 34svh;
-    margin-top: 5svh;
+    margin: 5svh 0 0;
   }
   .earlyStep h3 {
-    font-size: clamp(38px, 11vw, 92px);
+    font-size: clamp(36px, 10.6vw, 92px);
   }
   .earlyStep p {
+    margin: auto;
     font-size: clamp(17px, 2.5vw, 22px);
-  }
-  .sunDial {
-    top: 58svh;
-    width: 130vw;
-    margin-left: -65vw;
   }
   .earlyCta {
     display: none;
+  }
+  .sunDial {
+    left: 50%;
+    top: 28px;
+    width: 130vw;
+    margin: 0 0 0 -65vw;
+    rotate: 0deg;
   }
 }
 @media (max-height: 560px) and (min-width: 700px) {
   .earlySection {
     min-height: 0;
   }
-  .earlyHead {
-    padding-top: 24px;
-  }
   .earlyHead h2 {
-    font-size: 20px;
+    font-size: 19px;
   }
   .earlyHead p {
-    font-size: 15px;
+    font-size: 14px;
   }
   .earlySteps {
-    height: auto;
-    margin-top: 14px;
+    margin: 14px 0;
   }
   .earlyStep h3 {
-    max-width: none;
     margin-bottom: 8px;
-    font-size: 40px;
+    font-size: 38px;
   }
   .earlyStep p {
-    max-width: 60ch;
-    font-size: 16px;
-  }
-  .sunDial {
-    top: 60svh;
+    font-size: 15px;
   }
   .earlyCta {
-    bottom: 16px;
     min-height: 46px;
     padding: 8px 22px;
   }
@@ -2122,7 +2267,7 @@ html:not(.hasMotion) .sunDial {
   font-size: 19px;
 }
 
-.registerActions, .enquiryActions {
+.registerActions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -2227,19 +2372,9 @@ html:not(.hasMotion) .sunDial {
   font-weight: 600;
 }
 
-.enquiryActions {
+.enquirySubmit {
   grid-column: 1 / -1;
-}
-.enquiryActions .btn {
-  flex: 1 1 200px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.enquiryActions svg {
-  width: 20px;
-  height: 20px;
+  width: 100%;
 }
 
 .enquiryNote {
@@ -2266,14 +2401,23 @@ html:not(.hasMotion) .sunDial {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 40px;
+  gap: 20px 40px;
   padding: 28px max(96px, 5vw) 28px clamp(20px, 5vw, 88px);
   background: #f7fdff;
 }
 .siteFooter p {
-  max-width: 130ch;
   font-size: 13px;
   line-height: 1.5;
+}
+
+.footerCredit a {
+  font-weight: 700;
+}
+.footerCredit {
+  grid-column: 1 / -1;
+  padding-top: 16px;
+  border-top: 1px solid #a6c2e4;
+  font-weight: 600;
 }
 
 .footerLogos {

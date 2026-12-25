@@ -10,4 +10,6 @@ Static site. Open `index.html` directly, or upload the folder to any host.
 
 Edit styles: `npm install`, then `npm run sass`.
 
-The enquiry form has no server: it opens WhatsApp or the visitor's email app with the details filled in. Change `salesNumber` and `salesEmail` in `js/main.js`, and the `wa.me` and `tel:` links in `index.html`.
+The enquiry form has no server: it opens WhatsApp with the details filled in. Change `salesNumber` in `js/main.js`, and the `wa.me` and `tel:` links in `index.html`.
+
+When the site moves to its own domain, replace `https://impalamol.github.io/vraj/` in `index.html` (canonical, share tags, structured data), `robots.txt` and `sitemap.xml`.

@@ -11,7 +11,7 @@
 .heroShade { position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(12, 24, 54, .75)), radial-gradient(75% 85% at 6% 100%, rgba(12, 24, 54, .88) 15%, rgba(12, 24, 54, 0) 80%); }
 .heroBranch { top: -7vw; right: -9vw; width: 40vw; transform-origin: 100% 0; filter: blur(2.5px); img { width: 100%; height: auto; } }
 .heroIntro { position: absolute; left: clamp(20px, 5vw, 88px); bottom: clamp(32px, 7svh, 76px); z-index: 5; max-width: 560px;
-  h1 { margin-bottom: 18px; font-size: clamp(34px, 3.5vw, 58px); }
+  h1 { margin-bottom: 16px; font-size: clamp(34px, 3.5vw, 58px); span { display: block; margin-top: 14px; color: #ffcb55; font-size: .5em; letter-spacing: -.01em; line-height: 1.2; } }
   p { margin-bottom: 26px; font-size: 18px; }
 }
 .heroActions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -32,3 +32,4 @@
   .heroTowers { right: -7vw; bottom: -26svh; width: 54vw; }
   .heroIntro { max-width: 46vw; bottom: 20px; h1 { margin-bottom: 8px; font-size: 28px; } p { margin-bottom: 14px; font-size: 15px; line-height: 1.4; } .btn { min-height: 46px; padding: 8px 20px; font-size: 15px; } }
 }
+@media (min-width: 1000px) and (min-height: 561px) and (max-height: 780px) { .heroIntro { max-width: 640px; bottom: 32px; h1 { margin-bottom: 10px; font-size: 38px; span { margin-top: 8px; font-size: 20px; } } p { margin-bottom: 18px; font-size: 17px; } } }
