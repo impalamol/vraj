@@ -805,6 +805,36 @@
     <button type="button" class="barTop" aria-label="Go to top"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/></svg></button>
   </div>
 
+  <dialog class="enquiryPopup" id="enquiryPopup" aria-labelledby="popupTitle" data-lenis-prevent>
+    <div class="popupPanel">
+      <div class="popupPhoto"><img src="assets/img/popupTowers.webp" width="900" height="1200" loading="lazy" alt="Towers of the VRAJ and Behede homes in Bavdhan"></div>
+      <form class="enquiryForm" id="popupForm" novalidate>
+        <h2 class="popupTitle" id="popupTitle" tabindex="-1" autofocus>Find your home in Bavdhan</h2>
+        <p class="popupLead">Get availability, pricing and a time for a site visit.</p>
+        <fieldset class="homePicker">
+          <legend>I am looking for</legend>
+          <label><input type="radio" name="homeType" value="2 BHK"><span>2 BHK</span></label>
+          <label><input type="radio" name="homeType" value="3 BHK" checked><span>3 BHK</span></label>
+          <label><input type="radio" name="homeType" value="4 BHK"><span>4 BHK</span></label>
+          <label><input type="radio" name="homeType" value="commercial shop"><span>A shop</span></label>
+        </fieldset>
+        <div class="formField isWide">
+          <label for="popupName">Your name</label>
+          <input class="form-control" id="popupName" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="popupNameError" required>
+          <p class="fieldError" id="popupNameError" hidden>Enter your name</p>
+        </div>
+        <div class="formField isWide">
+          <label for="popupPhone">Mobile number</label>
+          <input class="form-control" id="popupPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="popupPhoneError" required>
+          <p class="fieldError" id="popupPhoneError" hidden>Enter a 10-digit mobile number</p>
+        </div>
+        <button class="btn sunButton enquirySubmit" type="submit">Submit enquiry</button>
+        <p class="enquiryNote" role="status">WhatsApp opens with these details filled in. Press send there to finish.</p>
+      </form>
+    </div>
+    <button class="popupClose" id="popupClose" type="button" aria-label="Close enquiry form"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </dialog>
+
   <script src="assets/vendor/bootstrap.custom.min.js"></script>
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>

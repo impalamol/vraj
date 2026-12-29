@@ -192,32 +192,61 @@
 
   /* Enquiry form: static site, so it hands the details to WhatsApp */
   const salesNumber = '919071204343';
-  const enquiryForm = find('#enquiryForm');
-  const enquiryNote = find('#enquiryNote');
   const mobileDigits = (value) => value.replace(/\D/g, '').replace(/^(?:91|0)(?=\d{10}$)/, '');
-  const checks = [
-    { field: find('#enquiryName'), error: find('#enquiryNameError'), isValid: (value) => value.trim().length > 1 },
-    { field: find('#enquiryPhone'), error: find('#enquiryPhoneError'), isValid: (value) => /^[6-9]\d{9}$/.test(mobileDigits(value)) },
-  ];
-  const showCheck = ({ field, error, isValid }) => {
-    const passed = isValid(field.value);
-    error.hidden = passed;
-    field.setAttribute('aria-invalid', String(!passed));
-    return passed;
+  const enquiryRules = {
+    name: (value) => value.trim().length > 1,
+    phone: (value) => /^[6-9]\d{9}$/.test(mobileDigits(value)),
   };
-  checks.forEach((check) => check.field.addEventListener('input', () => { if (check.field.hasAttribute('aria-invalid')) showCheck(check); }));
-  enquiryForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const failed = checks.filter((check) => !showCheck(check));
-    if (failed.length) { failed[0].field.focus(); return; }
-    const data = new FormData(enquiryForm);
-    const home = data.get('homeType');
-    const lines = [`Hello, I am interested in a ${home} at the VRAJ and Behede development in Bavdhan.`, '', `Name: ${data.get('name').trim()}`, `Mobile: ${mobileDigits(data.get('phone'))}`];
-    if (data.get('message').trim()) lines.push(`Message: ${data.get('message').trim()}`);
-    lines.push('', 'Please share availability, pricing and a time for a site visit.');
-    window.open(`https://wa.me/${salesNumber}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-    enquiryNote.textContent = 'WhatsApp should be open in a new tab. Press send there to finish.';
-  });
+  let hasEnquired = false;
+  const setUpEnquiry = (form) => {
+    const checks = Object.entries(enquiryRules).map(([name, isValid]) => {
+      const field = find(`[name="${name}"]`, form);
+      return { field, isValid, error: find(`#${field.id}Error`) };
+    });
+    const showCheck = ({ field, error, isValid }) => {
+      const passed = isValid(field.value);
+      error.hidden = passed;
+      field.setAttribute('aria-invalid', String(!passed));
+      return passed;
+    };
+    checks.forEach((check) => check.field.addEventListener('input', () => { if (check.field.hasAttribute('aria-invalid')) showCheck(check); }));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const failed = checks.filter((check) => !showCheck(check));
+      if (failed.length) { failed[0].field.focus(); return; }
+      const data = new FormData(form);
+      const message = (data.get('message') || '').trim();
+      const lines = [`Hello, I am interested in a ${data.get('homeType')} at the VRAJ and Behede development in Bavdhan.`, '', `Name: ${data.get('name').trim()}`, `Mobile: ${mobileDigits(data.get('phone'))}`];
+      if (message) lines.push(`Message: ${message}`);
+      lines.push('', 'Please share availability, pricing and a time for a site visit.');
+      window.open(`https://wa.me/${salesNumber}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+      find('.enquiryNote', form).textContent = 'WhatsApp should be open in a new tab. Press send there to finish.';
+      hasEnquired = true;
+    });
+  };
+  const enquiryForm = find('#enquiryForm');
+  const popupForm = find('#popupForm');
+  [enquiryForm, popupForm].forEach(setUpEnquiry);
+
+  /* Enquiry popup: opens once per page load */
+  const popupDelay = 5000;
+  const enquiryPopup = find('#enquiryPopup');
+  const openPopup = () => {
+    if (hasEnquired) return;
+    // Wait while the visitor is in the menu or already filling the main form
+    if (menuDrawer.open || menuDrawer.classList.contains('show') || enquiryForm.contains(document.activeElement)) { setTimeout(openPopup, popupDelay); return; }
+    enquiryPopup.showModal();
+    if (lenis) lenis.stop();
+  };
+  enquiryPopup.addEventListener('close', () => { if (lenis) lenis.start(); });
+  find('#popupClose').addEventListener('click', () => enquiryPopup.close());
+  enquiryPopup.addEventListener('pointerdown', (event) => { if (event.target === enquiryPopup) enquiryPopup.close(); });
+  // Only the popup may scroll while it is open
+  const popupPanel = find('.popupPanel');
+  enquiryPopup.addEventListener('wheel', (event) => {
+    if (!popupPanel.contains(event.target) || popupPanel.scrollHeight <= popupPanel.clientHeight) event.preventDefault();
+  }, { passive: false });
+  setTimeout(openPopup, popupDelay);
 
   /* Go to top, with a ring that shows how far down the page you are */
   const contactDock = find('#contactDock');
